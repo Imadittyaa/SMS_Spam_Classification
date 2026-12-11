@@ -6,7 +6,7 @@ A Machine Learning project that classifies SMS messages as Spam or Ham (Not Spam
 *I trained a two model - one is Multinomial Naive Bayes ans another is Logistics Regression*
 
 # There is first question is "why accuracy alone is misleading when one class is much larger".
-Explanation :- ### Why Accuracy Alone Is Misleading on Imbalanced Datasets
+Explanation :-  **Why Accuracy Alone Is Misleading on Imbalanced Datasets**
 
 In the **SMS Spam Collection** dataset, roughly **87% of messages are Ham (`0`)** and only **13% are Spam (`1`)**. Because one class dominates, overall accuracy hides how well the model actually detects the minority class.
 
