@@ -50,9 +50,5 @@ In spam filtering, two types of mistakes carry very different consequences:
     weighted avg       0.97      0.97      0.97      1115
 
 The Error Dataframe of nb model
-	message	Actual	Prediction
-683	hi sue year old work lapdancer love sex text live bedroom text sue textoperator g da ppmsg	1	0
-4730	k eng rocking ash	0	1
-4700	liked new mobile	0	1
-4071	loan purpose even bad credit tenant welcome call noworriesloans com	1	0
-3979	ringtoneking	1	0
+<img width="711" height="184" alt="image" src="https://github.com/user-attachments/assets/e7f6a79a-b5b9-420a-8469-862b377dfbfe" />
+
