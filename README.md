@@ -30,22 +30,22 @@ In spam filtering, two types of mistakes carry very different consequences:
 * **F1-Score & PR-AUC:** Balance Precision and Recall specifically on the minority class without being inflated by True Negatives.
 
 # This is Metrics of Multinomial Naive Bayes
-              precision    recall  f1-score   support
+                   precision    recall  f1-score   support
 
-           0       0.98      0.99      0.99       965
-           1       0.96      0.87      0.91       150
-
-    accuracy                           0.98      1115
-   macro avg       0.97      0.93      0.95      1115
-weighted avg       0.98      0.98      0.98      1115
+              0       0.98      0.99      0.99       965
+              1       0.96      0.87      0.91       150
+           
+        accuracy                           0.98      1115
+       macro avg       0.97      0.93      0.95      1115
+    weighted avg       0.98      0.98      0.98      1115
 
 # And This is Metrics of Logistics Regression
-              precision    recall  f1-score   support
+                    precision    recall  f1-score   support
 
-           0       0.99      0.99      0.99       965
-           1       0.91      0.91      0.91       150
+              0       0.99      0.99      0.99       965
+              1       0.91      0.91      0.91       150
 
-    accuracy                           0.97      1115
-   macro avg       0.95      0.95      0.95      1115
-weighted avg       0.97      0.97      0.97      1115
+        accuracy                           0.97      1115
+       macro avg       0.95      0.95      0.95      1115
+    weighted avg       0.97      0.97      0.97      1115
 
