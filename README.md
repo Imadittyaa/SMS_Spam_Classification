@@ -1,2 +1,51 @@
 # SMS_Spam_Classification
 A Machine Learning project that classifies SMS messages as Spam or Ham (Not Spam) using Natural Language Processing (NLP) techniques. The model is trained on the SMS Spam Collection Dataset to identify unwanted messages and distinguish them from legitimate messages.
+
+**data_source=**http://kaggle.com/datasets/uciml/sms-spam-collection-dataset
+
+*I trained a two model - one is Multinomial Naive Bayes ans another is Logistics Regression*
+
+# There is first question is "why accuracy alone is misleading when one class is much larger".
+Explanation :- ### Why Accuracy Alone Is Misleading on Imbalanced Datasets
+
+In the **SMS Spam Collection** dataset, roughly **87% of messages are Ham (`0`)** and only **13% are Spam (`1`)**. Because one class dominates, overall accuracy hides how well the model actually detects the minority class.
+
+#### 1. The "Dummy Classifier" Trap
+If a model blindly predicts **`Ham (0)` for every single message** without learning anything:
+* **Overall Accuracy:** **87%** (looks high on paper)
+* **Spam Recall:** **0%** (catches zero spam messages)
+
+#### 2. Majority Class Dominates the Formula
+$$\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}$$
+Since True Negatives ($TN$, legitimate Ham messages) make up ~87% of all predictions, even missing half of all Spam messages (high False Negatives) barely lowers overall accuracy (e.g., dropping from 98% to 92%), despite severe real-world failure.
+
+#### 3. Asymmetric Cost of Errors
+In spam filtering, two types of mistakes carry very different consequences:
+* **False Positive ($FP$):** Blocking an important legitimate SMS (high user frustration → requires high **Precision**).
+* **False Negative ($FN$):** Letting spam/phishing reach the inbox (security/annoyance risk → requires high **Recall**).
+
+#### Better Metrics to Use Instead
+* **Precision:** Of all messages flagged as Spam, how many were actually Spam? $\left(\frac{TP}{TP + FP}\right)$
+* **Recall:** Of all actual Spam messages, how many did the model catch? $\left(\frac{TP}{TP + FN}\right)$
+* **F1-Score & PR-AUC:** Balance Precision and Recall specifically on the minority class without being inflated by True Negatives.
+
+# This is Metrics of Multinomial Naive Bayes
+              precision    recall  f1-score   support
+
+           0       0.98      0.99      0.99       965
+           1       0.96      0.87      0.91       150
+
+    accuracy                           0.98      1115
+   macro avg       0.97      0.93      0.95      1115
+weighted avg       0.98      0.98      0.98      1115
+
+# And This is Metrics of Logistics Regression
+              precision    recall  f1-score   support
+
+           0       0.99      0.99      0.99       965
+           1       0.91      0.91      0.91       150
+
+    accuracy                           0.97      1115
+   macro avg       0.95      0.95      0.95      1115
+weighted avg       0.97      0.97      0.97      1115
+
